@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs><radialGradient id="g" cx="35%" cy="25%"><stop stop-color="#71303c"/><stop offset="1" stop-color="#111522"/></radialGradient></defs>
+<rect width="600" height="600" fill="url(#g)"/>
+<circle cx="300" cy="245" r="112" fill="none" stroke="#c66b75" stroke-opacity=".55" stroke-width="2"/>
+<path d="M110 570c18-122 84-184 190-184s172 62 190 184" fill="none" stroke="#c66b75" stroke-opacity=".55" stroke-width="2"/>
+<text x="300" y="300" text-anchor="middle" fill="#f1e9e9" font-family="Arial,sans-serif" font-size="92" font-weight="700">SD</text>
+<text x="300" y="535" text-anchor="middle" fill="#d4b5be" font-family="Arial,sans-serif" font-size="18" letter-spacing="7">PORTRAIT</text>
+</svg>

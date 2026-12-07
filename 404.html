@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a12">
+  <title>One moment — Suham</title>
+  <script>
+    (function () {
+      var path = decodeURIComponent(location.pathname).replace(/\\/+$/, "") || "/";
+      var base = "/";
+      var routes = {
+        "/search": "coming-soon.html?app=search",
+        "/books": "coming-soon.html?app=books",
+        "/projects": "coming-soon.html?app=projects",
+        "/blog": "coming-soon.html?app=blog"
+      };
+      if (path.indexOf("/web/") === 0) {
+        var slug = path.slice(5).split("/")[0];
+        location.replace(base + "web.html?slug=" + encodeURIComponent(slug));
+        return;
+      }
+      if (routes[path]) {
+        location.replace(base + routes[path]);
+        return;
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        var target = document.getElementById("bad-path");
+        if (target) target.textContent = path;
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="utility-page">
+  <div class="ambient ambient-one"></div><div class="grain"></div>
+  <main class="utility-wrap">
+    <a class="wordmark" href="portfolio.html"><span class="mark">S</span><span>SUHAM<span class="wordmark-dot">.</span></span></a>
+    <section class="utility-card glass">
+      <p class="eyebrow">404 / NOT FOUND</p>
+      <h1>This path is<br><span class="muted">still a mystery.</span></h1>
+      <p>No page is registered for <code id="bad-path">this address</code>.</p>
+      <a class="button button-primary" href="portfolio.html">Return home ↗</a>
+    </section>
+  </main>
+</body>
+</html>

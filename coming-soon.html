@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a12">
+  <title>Coming soon — Suham</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var name = new URLSearchParams(location.search).get("app") || "this space";
+      document.getElementById("app-name").textContent = name;
+      document.title = name + " — coming soon";
+    });
+  </script>
+</head>
+<body class="utility-page">
+  <div class="ambient ambient-one"></div><div class="grain"></div>
+  <main class="utility-wrap">
+    <a class="wordmark" href="portfolio.html"><span class="mark">S</span><span>SUHAM<span class="wordmark-dot">.</span></span></a>
+    <section class="utility-card glass">
+      <p class="eyebrow">UNDER CONSTRUCTION</p>
+      <h1 id="app-name">Something</h1>
+      <p>This corner of the site is being built. Check back later.</p>
+      <a class="button button-primary" href="portfolio.html">Return home ↗</a>
+    </section>
+  </main>
+</body>
+</html>
