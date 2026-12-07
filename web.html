@@ -3,24 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a12">
+  <meta name="theme-color" content="#09090b">
   <title>Web shortcuts — Suham</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/routes.js" defer></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/web.css">
+  <script type="module" src="/assets/js/web.js"></script>
 </head>
-<body class="utility-page">
-  <div class="ambient ambient-one"></div><div class="grain"></div>
-  <main class="utility-wrap">
-    <a class="wordmark" href="portfolio.html"><span class="mark">S</span><span>SUHAM<span class="wordmark-dot">.</span></span></a>
-    <section class="utility-card glass">
-      <p class="eyebrow">WEB / SHORTCUT RESOLVER</p>
-      <h1 id="route-title">Finding your shortcut<span class="accent">.</span></h1>
-      <p id="route-message">Checking the route registry…</p>
-      <a class="button button-primary" href="portfolio.html">Return home ↗</a>
-      <p class="utility-hint">SHORTCUTS LIVE IN <code>assets/js/routes.js</code></p>
+<body>
+  <header class="web-header">
+    <a class="site-link" href="/">SUHAM<span>.</span></a>
+    <a class="subtle-link" href="/">Home</a>
+  </header>
+
+  <main class="web-main">
+    <section id="resolver-view" class="surface resolver-view">
+      <p class="eyebrow">WEB / SHORTCUT</p>
+      <h1 id="resolver-title">Looking up shortcut<span>.</span></h1>
+      <p id="resolver-message" class="muted">Checking the destination…</p>
+      <a class="text-link" href="/">Return home ↗</a>
+    </section>
+
+    <section id="admin-view" class="admin-view" hidden>
+      <div class="admin-heading">
+        <div>
+          <p class="eyebrow">WEB / MANAGEMENT</p>
+          <h1>Shortcuts<span>.</span></h1>
+          <p class="muted">Create and manage your personal redirects.</p>
+        </div>
+        <button id="logout-button" class="button button-quiet" type="button" hidden>Sign out</button>
+      </div>
+
+      <section id="login-card" class="surface login-card">
+        <h2>Admin sign in</h2>
+        <p class="muted">Use the email and password of the account you created in Supabase.</p>
+        <form id="login-form" class="stack">
+          <label>Email<input id="login-email" type="email" autocomplete="username" required></label>
+          <label>Password<input id="login-password" type="password" autocomplete="current-password" required></label>
+          <button class="button button-primary" type="submit">Sign in</button>
+          <p id="login-status" class="status" role="status"></p>
+        </form>
+      </section>
+
+      <div id="dashboard" hidden>
+        <section class="surface form-card">
+          <div class="card-heading">
+            <h2 id="form-title">Add a shortcut</h2>
+            <span class="muted small">Changes save immediately</span>
+          </div>
+          <form id="shortcut-form" class="shortcut-form">
+            <label>Alias
+              <input id="shortcut-slug" type="text" placeholder="e.g. gh" maxlength="40" pattern="[a-zA-Z0-9_-]+" required>
+              <span class="field-hint">URL: /web/your-alias</span>
+            </label>
+            <label>Destination URL
+              <input id="shortcut-destination" type="text" inputmode="url" placeholder="https://example.com" required>
+            </label>
+            <div class="form-actions">
+              <button id="save-button" class="button button-primary" type="submit">Create shortcut</button>
+              <button id="cancel-edit" class="button button-quiet" type="button" hidden>Cancel</button>
+            </div>
+            <p id="form-status" class="status" role="status"></p>
+          </form>
+        </section>
+
+        <section class="surface list-card">
+          <div class="card-heading">
+            <h2>Your shortcuts</h2>
+            <button id="refresh-button" class="button button-quiet" type="button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Alias</th><th>Destination</th><th>Actions</th></tr></thead>
+              <tbody id="shortcuts-list">
+                <tr><td colspan="3" class="muted">Loading shortcuts…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p id="list-status" class="status" role="status"></p>
+        </section>
+      </div>
     </section>
   </main>
+  <footer class="web-footer"><span>© <span id="year"></span> Suham</span><span>Personal URL shortcuts</span></footer>
 </body>
 </html>

@@ -1,39 +1,35 @@
-# Suham Dutta — personal site
+# Suham — personal website
 
-A static, GitHub Pages-compatible portfolio for `suham.is-cool.dev`.
+Static GitHub Pages site with a Supabase-backed URL shortcut manager.
 
-## Structure
+## Shortcut system
 
-- `index.html` redirects `/` to `portfolio.html`.
-- `portfolio.html` is the portfolio.
-- `web.html` resolves `/web/{shortcut}` paths.
-- `404.html` is the GitHub Pages fallback router for nested paths.
-- `assets/js/routes.js` contains shortcut destinations.
-- `assets/css/style.css` contains the visual system.
-- `coming-soon.html` is a temporary destination for future apps.
+- `/web/{slug}` looks up a shortcut in the Supabase `public.shortcuts` table and redirects.
+- `/web/admin` opens the management dashboard.
+- Admin login uses the Supabase Auth user created manually in the project.
+- Shortcut changes are written directly to Supabase; no GitHub redeployment is needed.
 
-## Before publishing
+## Supabase configuration
 
-1. Replace `assets/images/profile-placeholder.svg` by adding your portrait as `assets/images/profile.jpg`. The portrait is displayed as a simple rectangular image.
-2. Contact links are set to `suham@disroot.org`, `github.com/suhamofalltrades`, `instagram.com/suhamdgaf`, and `last.fm/user/suhamdgaf`.
-3. In `assets/js/routes.js`, add shortcut entries, e.g. `"gh": "https://github.com/yourname"`.
-4. If you use a repository project site rather than a user site, adjust the `base` path in `404.html` to your repository path.
+The browser client is configured in `assets/js/supabase.js` with the project URL and publishable key. A publishable key is intended for frontend use; never put a Supabase secret/service-role key in this repository.
+
+The `shortcuts` table must contain:
+- `id` uuid primary key
+- `slug` text unique not null
+- `destination` text not null
+- `created_at` timestamptz
+
+Enable RLS. Public read access is needed for redirect lookups. Insert, update and delete policies must restrict authenticated writes to the admin user's `auth.uid()`.
 
 ## GitHub Pages
 
-1. Push these files to the repository.
-2. In Settings → Pages, publish from the `main` branch and `/ (root)`.
-3. Set the custom domain to `suham.is-cool.dev`.
-4. Configure the DNS records requested by GitHub Pages in Open Domains.
-5. Enable HTTPS once GitHub has verified the domain.
+Publish from the `main` branch and repository root. Set the custom domain in GitHub Pages. The root-level `404.html` handles `/web/{slug}` and forwards the slug to `web.html`.
 
-GitHub Pages serves `404.html` for unknown paths. This file redirects known application routes to their static HTML entry points. The `/web/{slug}` route passes the slug to `web.html` as a query parameter.
+This setup assumes the site is hosted at the domain root, not a repository subpath.
 
-## Adding future apps
+## Other site files
 
-When ready to build `/search`, `/books`, etc.:
-
-- Add the relevant HTML entry file (for example `search.html`).
-- Update the route map in `404.html` to send `/search` to `search.html`.
-- Add the app's own CSS and JS under `assets/`.
-- Keep shared colours and typography in `style.css`.
+- `index.html`: root redirect
+- `portfolio.html`: portfolio
+- `404.html`: GitHub Pages fallback router
+- `coming-soon.html`: future app placeholder
