@@ -32,12 +32,15 @@ async function resolveShortcut() {
   }
 
   try {
+    const now = new Date().toISOString();
+
     const { data, error } = await supabase
       .from('shortcuts')
       .select('destination')
       .eq('slug', slug)
+      .or(`expires_at.is.null,expires_at.gt.${now}`)
       .maybeSingle();
-
+    
     if (error) throw error;
     if (!data) {
       title.textContent = 'Shortcut not found.';
@@ -78,6 +81,7 @@ function initAdmin() {
   const shortcutForm = document.querySelector('#shortcut-form');
   const slugInput = document.querySelector('#shortcut-slug');
   const destinationInput = document.querySelector('#shortcut-destination');
+  const temporaryInput = document.querySelector('#shortcut-temporary');
   const formTitle = document.querySelector('#form-title');
   const saveButton = document.querySelector('#save-button');
   const cancelButton = document.querySelector('#cancel-edit');
@@ -139,6 +143,7 @@ function initAdmin() {
     formTitle.textContent = 'Add a shortcut';
     saveButton.textContent = 'Create shortcut';
     cancelButton.hidden = true;
+    temporaryInput.checked = false;
     setStatus(formStatus, '');
   }
 
@@ -161,14 +166,27 @@ function initAdmin() {
     saveButton.disabled = true;
     setStatus(formStatus, editingSlug ? 'Updating shortcut…' : 'Creating shortcut…');
 
+    const expiresAt = temporaryInput.checked
+      ? new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+      : null;
+
     let result;
+    
     if (editingSlug) {
       result = await supabase.from('shortcuts')
-        .update({ slug: slugValue, destination })
+        .update({
+          slug: slugValue,
+          destination,
+          expires_at: expiresAt
+        })
         .eq('slug', editingSlug);
     } else {
       result = await supabase.from('shortcuts')
-        .insert({ slug: slugValue, destination });
+        .insert({
+          slug: slugValue,
+          destination,
+          expires_at: expiresAt
+        });
     }
 
     saveButton.disabled = false;
