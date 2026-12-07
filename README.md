@@ -14,11 +14,10 @@ A static, GitHub Pages-compatible portfolio for `suham.is-cool.dev`.
 
 ## Before publishing
 
-1. Replace `assets/images/profile-placeholder.svg` by adding your portrait as `assets/images/profile.jpg`. The portrait is displayed as a circle.
-2. In `portfolio.html`, replace `YOUR_GITHUB`, `YOUR_LINKEDIN`, and `YOUR_EMAIL@example.com`.
-3. Update the sample project descriptions and links to match your real projects.
-4. In `assets/js/routes.js`, add shortcut entries, e.g. `"gh": "https://github.com/yourname"`.
-5. If you use a repository project site rather than a user site, adjust the `base` path in `404.html` to your repository path.
+1. Replace `assets/images/profile-placeholder.svg` by adding your portrait as `assets/images/profile.jpg`. The portrait is displayed as a simple rectangular image.
+2. Contact links are set to `suham@disroot.org`, `github.com/suhamofalltrades`, `instagram.com/suhamdgaf`, and `last.fm/user/suhamdgaf`.
+3. In `assets/js/routes.js`, add shortcut entries, e.g. `"gh": "https://github.com/yourname"`.
+4. If you use a repository project site rather than a user site, adjust the `base` path in `404.html` to your repository path.
 
 ## GitHub Pages
 
