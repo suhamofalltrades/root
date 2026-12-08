@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#09090b">
   <meta name="robots" content="noindex">
-  <title>Download is preparing</title>
+  <title>Processing download</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,9 +24,7 @@
       --mono: "DM Mono", monospace;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -66,9 +64,7 @@
       border-radius: 2px;
     }
 
-    .wordmark-dot {
-      color: var(--red-light);
-    }
+    .wordmark-dot { color: var(--red-light); }
 
     .card {
       padding: 34px;
@@ -110,24 +106,6 @@
       line-height: 1.8;
     }
 
-    .progress {
-      height: 2px;
-      overflow: hidden;
-      background: var(--line);
-    }
-
-    .progress-bar {
-      width: 35%;
-      height: 100%;
-      background: var(--red-light);
-      animation: loading 1.4s ease-in-out infinite;
-    }
-
-    @keyframes loading {
-      0% { transform: translateX(-110%); }
-      100% { transform: translateX(310%); }
-    }
-
     .footer {
       display: flex;
       justify-content: space-between;
@@ -139,29 +117,11 @@
       text-transform: uppercase;
     }
 
-    .error h1 {
-      color: var(--red-light);
-    }
-
-    .error .progress {
-      display: none;
-    }
+    .error h1 { color: var(--red-light); }
 
     @media (max-width: 480px) {
-      .card {
-        padding: 26px 22px;
-      }
-
-      .wordmark {
-        margin-bottom: 30px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .progress-bar {
-        animation: none;
-        width: 100%;
-      }
+      .card { padding: 26px 22px; }
+      .wordmark { margin-bottom: 30px; }
     }
   </style>
 </head>
@@ -170,22 +130,16 @@
   <main class="container">
     <div class="wordmark">
       <span class="mark">S</span>
+      <span>suham<span class="wordmark-dot">.</span></span>
     </div>
 
     <section class="card" id="download-card">
-      <p class="eyebrow"></p>
-
+      <p class="eyebrow">file transfer</p>
       <div class="icon">↓</div>
 
-      <h1 id="heading">Download is being prepared...<span style="color:var(--red-light)">.</span></h1>
-
-      <p class="description" id="status">
-        Verifying your file and preparing a secure download link.
-      </p>
-
-      <div class="progress">
-        <div class="progress-bar"></div>
-      </div>
+      <h1 id="heading">
+        Download is being processed<span style="color:var(--red-light)">.</span>
+      </h1>
 
       <div class="footer">
         <span>suham</span>
@@ -199,7 +153,8 @@
 
     if (!slug || !/^[A-Za-z0-9_-]{10,30}$/.test(slug)) {
       document.getElementById("download-card").classList.add("error");
-      document.getElementById("heading").textContent = "Invalid download link.";
+      document.getElementById("heading").textContent =
+        "Invalid download link.";
       document.getElementById("status").textContent =
         "This link is invalid or missing. Please check the URL and try again.";
       document.getElementById("state").textContent = "ERROR";
