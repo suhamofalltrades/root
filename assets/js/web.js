@@ -204,9 +204,12 @@ function initAdmin() {
 
   async function loadShortcuts() {
     setStatus(listStatus, 'Loading…');
+    const now = new Date().toISOString();
+
     const { data, error } = await supabase
       .from('shortcuts')
-      .select('slug,destination,created_at')
+      .select('slug,destination,created_at,expires_at')
+      .or(`expires_at.is.null,expires_at.gt.${now}`)
       .order('slug', { ascending: true });
 
     if (error) {
