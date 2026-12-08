@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preparing download...</title>
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <p id="status">Preparing your download...</p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("slug");
+
+    if (!slug || !/^[A-Za-z0-9_-]{10,30}$/.test(slug)) {
+      document.getElementById("status").textContent =
+        "Invalid or missing download link.";
+    } else {
+      window.location.replace(
+        "https://f.suham.dpdns.org/download/" +
+        encodeURIComponent(slug)
+      );
+    }
+  </script>
+</body>
+</html>
