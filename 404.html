@@ -20,6 +20,11 @@
         location.replace(base + "web.html?slug=" + encodeURIComponent(slug));
         return;
       }
+      if (path.indexOf("/f/") === 0) {
+        var slug = path.slice(3).split("/")[0];
+        location.replace(base + "file.html?slug=" + encodeURIComponent(slug));
+        return;
+      }
       if (routes[path]) {
         location.replace(base + routes[path]);
         return;
