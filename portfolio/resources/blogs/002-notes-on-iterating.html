@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-anim="pulse">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes on iterating without losing the thread — Blog</title>
+  <meta name="description" content="A practical note on keeping iterations legible: small changes, clear notes, and a record of why the work moved.">
+  <meta name="tags" content="process, design, notes">
+  <meta name="read-time" content="5">
+  <meta name="theme-color" content="#090909">
+  <link rel="stylesheet" href="../../src/css/tokens.css">
+  <link rel="stylesheet" href="../../src/css/base.css">
+  <link rel="stylesheet" href="../../src/css/blog.css">
+  <link rel="icon" href="../../assets/favicon.svg">
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+
+  <header class="post-topbar">
+    <div class="container post-topbar-inner">
+      <a class="post-back" href="../../blog.html">← All entries</a>
+      <span class="blog-pill">Suham Dutta</span>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <div class="post-layout">
+      <article class="post-article">
+        <header class="post-hero">
+          <p class="post-kicker"><span class="pulse-dot" aria-hidden="true"></span> Entry 002</p>
+          <h1 class="post-title">Notes on iterating without losing the thread</h1>
+          <p class="post-dek">Iteration is cheap only when the record of it is cheap too. A few notes can keep a long build from turning into a memory exercise.</p>
+          <div class="post-meta">
+            <time datetime="2026-12-12">12 Dec 2026</time>
+            <span class="blog-sep" aria-hidden="true">/</span>
+            <span>5 min read</span>
+            <span class="blog-sep" aria-hidden="true">/</span>
+            <span>Suham Dutta</span>
+          </div>
+        </header>
+
+        <article class="post-body">
+          <p class="post-lead">Every project has a thread: the question that keeps pulling the work forward. The danger is not changing direction. The danger is changing too much at once.</p>
+
+          <h2>Keep the thread visible</h2>
+          <p>A single sentence is enough: what are we trying to learn this week? When the work gets noisy, that sentence is the tiebreaker. If a change does not serve the sentence, it is a separate idea.</p>
+
+          <h3>Write the note before the code</h3>
+          <p>A short note before an experiment saves time later. What are you trying? What would count as success? What would make you stop?</p>
+
+          <ul>
+            <li>One sentence for the goal.</li>
+            <li>One sentence for the test.</li>
+            <li>One sentence for the result.</li>
+          </ul>
+
+          <blockquote>Iteration without a record is just motion.</blockquote>
+
+          <h2>Make the next step obvious</h2>
+          <p>After a test, write the next step while the context is fresh. A to-do list that takes two minutes to read is more useful than one that takes an hour to reconstruct.</p>
+
+          <p>Version notes do the same job for a larger project. They do not need to be polished. They need to be true, dated, and specific enough that a future reader can tell what changed and why.</p>
+
+          <h2>What good iteration feels like</h2>
+          <p>It feels reversible. You can try something, see what happens, and either keep it or put it down without losing the rest of the work.</p>
+
+          <p>That is the real goal: not to avoid mistakes, but to make them cheap to understand.</p>
+        </article>
+
+        <footer class="post-footer">
+          <p>Filed under process, design, notes</p>
+          <a class="blog-btn blog-btn--primary" href="../../blog.html">Back to entries</a>
+        </footer>
+      </article>
+
+      <aside class="post-rail" id="post-rail" aria-label="Post contents"></aside>
+    </div>
+  </main>
+
+  <script type="module" src="../../src/blog-post.js"></script>
+</body>
+</html>

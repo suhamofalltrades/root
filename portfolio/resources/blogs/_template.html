@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+  Blog entry template.
+
+  Copy this file into resources/blogs/ and give it a new name, for example:
+    004-my-new-post.html
+
+  Then change:
+    - the <title>, <h1>, .post-dek and the prose inside .post-body
+    - the <time datetime="..."> date (YYYY-MM-DD)
+    - the meta description, tags and read time
+    - data-anim on <html>: one of scan, pulse, sweep, drift
+
+  Do not rename the file with a leading underscore: the index ignores
+  _template.html so it is never listed as a post. The blog index scans this
+  folder at request time, so no build step is required.
+-->
+<html lang="en" data-anim="scan">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your post title — Blog</title>
+  <meta name="description" content="A one or two sentence summary of the post. This becomes the card excerpt and the social preview description.">
+  <meta name="tags" content="building, process">
+  <meta name="read-time" content="4">
+  <meta name="theme-color" content="#090909">
+  <link rel="stylesheet" href="../../src/css/tokens.css">
+  <link rel="stylesheet" href="../../src/css/base.css">
+  <link rel="stylesheet" href="../../src/css/blog.css">
+  <link rel="icon" href="../../assets/favicon.svg">
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+
+  <header class="post-topbar">
+    <div class="container post-topbar-inner">
+      <a class="post-back" href="../../blog.html">← All entries</a>
+      <span class="blog-pill">Suham Dutta</span>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <div class="post-layout">
+      <article class="post-article">
+        <header class="post-hero">
+          <p class="post-kicker"><span class="pulse-dot" aria-hidden="true"></span> Entry 001</p>
+          <h1 class="post-title">Your post title</h1>
+          <p class="post-dek">A short dek that tells the reader what the post is about and why they should keep going.</p>
+          <div class="post-meta">
+            <time datetime="2026-12-16">16 Dec 2026</time>
+            <span class="blog-sep" aria-hidden="true">/</span>
+            <span>4 min read</span>
+            <span class="blog-sep" aria-hidden="true">/</span>
+            <span>Suham Dutta</span>
+          </div>
+        </header>
+
+        <article class="post-body">
+          <p class="post-lead">Start with the strongest sentence in the post. This is the part that should make a reader stay.</p>
+
+          <h2>The opening idea</h2>
+          <p>Write the first real paragraph here. Keep it concrete: name the problem, the constraint, or the moment that made the idea worth writing down.</p>
+
+          <h3>A useful detail</h3>
+          <p>Use this level for supporting detail, a small example, or a caveat. One idea per paragraph keeps the page easy to scan.</p>
+
+          <ul>
+            <li>Name the decision you made.</li>
+            <li>Say what it cost.</li>
+            <li>Explain what you would do differently.</li>
+          </ul>
+
+          <blockquote>The best version of a draft is usually the one that survives the second edit.</blockquote>
+
+          <h2>What changed</h2>
+          <p>Close with a short, useful takeaway. A reader should be able to stop here and still get value from the post.</p>
+
+          <pre><code>const next = current + 1;</code></pre>
+
+          <hr>
+
+          <p>End with a line that invites the next thought, not a generic sign-off.</p>
+        </article>
+
+        <footer class="post-footer">
+          <p>Filed under building, process</p>
+          <a class="blog-btn blog-btn--primary" href="../../blog.html">Back to entries</a>
+        </footer>
+      </article>
+
+      <aside class="post-rail" id="post-rail" aria-label="Post contents"></aside>
+    </div>
+  </main>
+
+  <script type="module" src="../../src/blog-post.js"></script>
+</body>
+</html>

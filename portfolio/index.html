@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Suham Dutta's portfolio, projects, and writing.">
+  <meta name="theme-color" content="#18171a">
+  <title>Suham Dutta — Portfolio</title>
+  <link rel="icon" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./src/css/tokens.css">
+  <link rel="stylesheet" href="./src/css/hud.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <canvas id="world-canvas" tabindex="-1" aria-label="Portfolio world"></canvas>
+  <div class="world-grade" aria-hidden="true"></div>
+
+  <div id="world-interface">
+    <header class="toolbar">
+      <span class="monogram" aria-label="Suham Dutta">SD</span>
+      <span class="toolbar-location" id="hud-location">Arrival</span>
+      <nav aria-label="Portfolio controls">
+        <button type="button" id="btn-garage" title="Garage (V)">Garage</button>
+        <button type="button" id="btn-theme" title="Appearance (T)">Appearance</button>
+        <a class="journal-link" href="./blog.html">Journal</a>
+        <button type="button" id="btn-reader" class="button-primary">Read portfolio</button>
+      </nav>
+    </header>
+
+    <main class="intro" id="field-intro">
+      <p>Developer &amp; Linux user</p>
+      <h1>Suham<br> Dutta<span>.</span></h1>
+      <div class="intro-actions">
+        <button type="button" id="btn-drive" class="button-primary">Start driving <span aria-hidden="true">→</span></button>
+        <button type="button" id="btn-intro-walk">Explore on foot</button>
+      </div>
+    </main>
+
+    <div class="world-dock">
+      <section class="movement surface" aria-label="Movement controls">
+        <div class="movement-top">
+          <span id="hud-vehicle">Meridian 240</span>
+          <span id="hud-speed">0 <small>km/h</small></span>
+        </div>
+        <div class="segmented" aria-label="Travel mode">
+          <button type="button" id="btn-drive-mode" aria-pressed="true">Drive</button>
+          <button type="button" id="btn-walk" aria-pressed="false">Walk</button>
+        </div>
+        <div class="movement-actions">
+          <button type="button" id="btn-help" class="text-button">Controls</button>
+          <button type="button" id="btn-activities" class="text-button" title="Activities (G)">Activities</button>
+        </div>
+        <p id="hud-flight" class="flight-readout" hidden></p>
+      </section>
+
+      <section class="route-dock surface" aria-label="Destinations">
+        <div class="route-caption">
+          <span id="route-status" role="status">Choose a stop</span><span id="activity-time" hidden></span>
+          <button type="button" id="btn-inspect" hidden>Open stop</button>
+          <button type="button" id="btn-cancel-route" hidden>Cancel</button>
+        </div>
+        <nav class="destinations" id="hud-nav" aria-label="Stops"></nav>
+      </section>
+
+      <button type="button" id="btn-map" class="map-tile surface" aria-label="Open map (M)">
+        <span>Map <span aria-hidden="true">→</span></span>
+        <canvas id="minimap-canvas" width="180" height="132" aria-hidden="true"></canvas>
+      </button>
+    </div>
+
+    <div class="touch-controls" aria-label="Touch movement">
+      <div id="touch-joystick" aria-hidden="true"><div id="touch-knob"></div></div>
+      <div class="touch-actions">
+        <button type="button" id="touch-descend" hidden>Descend</button>
+        <button type="button" id="touch-action" data-mode="drive">Brake</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="sheet" id="modal-backdrop" aria-labelledby="modal-title">
+    <header class="sheet-header">
+      <h2 id="modal-title"></h2>
+      <button type="button" id="modal-close" aria-label="Close">Close <span aria-hidden="true">×</span></button>
+    </header>
+    <div id="modal-body" class="sheet-body"></div>
+  </dialog>
+
+  <dialog id="reader-overlay" aria-labelledby="reader-title">
+    <div class="reader-shell">
+      <header class="reader-bar">
+        <button type="button" id="btn-reader-close">← Return to world</button>
+        <nav aria-label="Reader sections">
+          <a href="#reader-work">Work</a>
+          <a href="#reader-lab">Lab</a>
+          <a href="#reader-route">Map</a>
+          <a href="./blog.html">Journal →</a>
+        </nav>
+      </header>
+      <div id="reader-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>

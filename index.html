@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a12">
-  <meta http-equiv="refresh" content="0; url=portfolio.html">
+  <noscript><meta http-equiv="refresh" content="0; url=portfolio.html"></noscript>
   <!-- Open Graph metadata -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Suham">
@@ -24,7 +24,12 @@
   <link rel="icon" href="assets/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="assets/site.webmanifest">
-  <script>location.replace(new URL("portfolio.html", location.href).href);</script>
+  <script>
+    const destination = new URL("portfolio.html", location.href);
+    destination.search = location.search;
+    destination.hash = location.hash;
+    location.replace(destination.href);
+  </script>
 </head>
 <body>
   <p>Redirecting to <a href="portfolio.html">Suham's portfolio</a>…</p>

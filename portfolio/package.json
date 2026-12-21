@@ -1,0 +1,15 @@
+{
+  "name": "suham-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Suham Dutta's personal portfolio and self-populating field notes.",
+  "scripts": {
+    "start": "node server.js",
+    "index:blogs": "node scripts/blog-parser.mjs",
+    "check": "node --check server.js && node --check scripts/blog-parser.mjs && node --check src/main.js && node --check src/blog.js && node --check src/blog-post.js && node --check src/ui/hud.js && node --check src/vendor/three.module.min.js && node --check src/world/landscape.js && node --check src/world/garage.js && node --check src/world/perspective.js && node --check src/engine/audio.js && node --check src/engine/input.js && node --check src/engine/physics.js && node --check src/data/themes.js && node --check src/ui/reader.js && node --check src/world/worldData.js && node --check src/data/vehicles.js && node --check src/engine/bodies.js && node --check src/engine/activities.js && node --check src/engine/detour.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

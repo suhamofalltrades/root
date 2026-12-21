@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-anim="scan">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The first thing I ship — Blog</title>
+  <meta name="description" content="On finishing small things, learning from the gap between a draft and a useful build, and why the first version matters.">
+  <meta name="tags" content="building, shipping, first-steps">
+  <meta name="read-time" content="4">
+  <meta name="theme-color" content="#090909">
+  <link rel="stylesheet" href="../../src/css/tokens.css">
+  <link rel="stylesheet" href="../../src/css/base.css">
+  <link rel="stylesheet" href="../../src/css/blog.css">
+  <link rel="icon" href="../../assets/favicon.svg">
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+
+  <header class="post-topbar">
+    <div class="container post-topbar-inner">
+      <a class="post-back" href="../../blog.html">← All entries</a>
+      <span class="blog-pill">Suham Dutta</span>
+    </div>
+  </header>
+
+  <main class="post-shell">
+    <div class="post-layout">
+      <article class="post-article">
+        <header class="post-hero">
+          <p class="post-kicker"><span class="pulse-dot" aria-hidden="true"></span> Entry 001</p>
+          <h1 class="post-title">The first thing I ship</h1>
+          <p class="post-dek">A small build can teach more than a perfect plan. Here is what I learned from getting a tiny project into the world.</p>
+          <div class="post-meta">
+            <time datetime="2026-12-16">16 Dec 2026</time>
+            <span class="blog-sep" aria-hidden="true">/</span>
+            <span>4 min read</span>
+            <span class="blog-sep" aria-hidden="true">/</span>
+            <span>Suham Dutta</span>
+          </div>
+        </header>
+
+        <article class="post-body">
+          <p class="post-lead">The hardest part of building anything is usually not the first line of code. It is admitting that the first version is allowed to be small.</p>
+
+          <h2>Start with the smallest useful thing</h2>
+          <p>A useful first version has one job. It takes an input, does something with it, and gives back an answer the person can use. Everything else is a later problem.</p>
+
+          <h3>What I cut</h3>
+          <p>For this project I removed accounts, settings, and any idea of scale. The first version only needed to work for one person, in one browser, on one screen.</p>
+
+          <ul>
+            <li>One input instead of a dashboard.</li>
+            <li>One result instead of fourteen metrics.</li>
+            <li>One page instead of a navigation system.</li>
+          </ul>
+
+          <blockquote>A finished small thing teaches you more than an unfinished large one.</blockquote>
+
+          <h2>The gap between draft and useful</h2>
+          <p>A draft is what you have when the idea is still abstract. A useful build is what happens when someone else can touch it. The gap is filled by testing with a real person, even if that person is you on a different screen.</p>
+
+          <h2>What I would change</h2>
+          <p>I would write the failure cases earlier. The happy path is usually the easiest to imagine, and the first thing to break.</p>
+
+          <p>Ship the small thing, watch where it stops, then let the next version be specific about the fix.</p>
+        </article>
+
+        <footer class="post-footer">
+          <p>Filed under building, shipping, first-steps</p>
+          <a class="blog-btn blog-btn--primary" href="../../blog.html">Back to entries</a>
+        </footer>
+      </article>
+
+      <aside class="post-rail" id="post-rail" aria-label="Post contents"></aside>
+    </div>
+  </main>
+
+  <script type="module" src="../../src/blog-post.js"></script>
+</body>
+</html>

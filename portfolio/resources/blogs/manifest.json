@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-12-16T14:10:26.805Z",
+  "count": 3,
+  "posts": [
+    {
+      "id": "001-first-build",
+      "title": "The first thing I ship",
+      "excerpt": "On finishing small things, learning from the gap between a draft and a useful build, and why the first version matters.",
+      "date": "2026-12-16",
+      "readTime": 4,
+      "wordCount": 218,
+      "tags": [
+        "building",
+        "shipping",
+        "first-steps"
+      ],
+      "anim": "scan",
+      "sections": [
+        {
+          "id": "start-with-the-smallest-useful-thing",
+          "text": "Start with the smallest useful thing"
+        },
+        {
+          "id": "what-i-cut",
+          "text": "What I cut"
+        },
+        {
+          "id": "the-gap-between-draft-and-useful",
+          "text": "The gap between draft and useful"
+        },
+        {
+          "id": "what-i-would-change",
+          "text": "What I would change"
+        }
+      ],
+      "url": "resources/blogs/001-first-build.html",
+      "file": "001-first-build.html"
+    },
+    {
+      "id": "002-notes-on-iterating",
+      "title": "Notes on iterating without losing the thread",
+      "excerpt": "A practical note on keeping iterations legible: small changes, clear notes, and a record of why the work moved.",
+      "date": "2026-12-12",
+      "readTime": 5,
+      "wordCount": 237,
+      "tags": [
+        "process",
+        "design",
+        "notes"
+      ],
+      "anim": "pulse",
+      "sections": [
+        {
+          "id": "keep-the-thread-visible",
+          "text": "Keep the thread visible"
+        },
+        {
+          "id": "write-the-note-before-the-code",
+          "text": "Write the note before the code"
+        },
+        {
+          "id": "make-the-next-step-obvious",
+          "text": "Make the next step obvious"
+        },
+        {
+          "id": "what-good-iteration-feels-like",
+          "text": "What good iteration feels like"
+        }
+      ],
+      "url": "resources/blogs/002-notes-on-iterating.html",
+      "file": "002-notes-on-iterating.html"
+    },
+    {
+      "id": "003-a-quiet-approach",
+      "title": "A quiet approach to loud problems",
+      "excerpt": "On making room for attention when a problem feels too large: reduce the surface, define the next small move, and let the work speak.",
+      "date": "2026-12-08",
+      "readTime": 6,
+      "wordCount": 227,
+      "tags": [
+        "focus",
+        "ideas",
+        "craft"
+      ],
+      "anim": "sweep",
+      "sections": [
+        {
+          "id": "reduce-the-surface",
+          "text": "Reduce the surface"
+        },
+        {
+          "id": "one-decision-at-a-time",
+          "text": "One decision at a time"
+        },
+        {
+          "id": "protect-the-thinking-time",
+          "text": "Protect the thinking time"
+        },
+        {
+          "id": "what-remains",
+          "text": "What remains"
+        }
+      ],
+      "url": "resources/blogs/003-a-quiet-approach.html",
+      "file": "003-a-quiet-approach.html"
+    }
+  ],
+  "warnings": []
+}

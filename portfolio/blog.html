@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — Suham Dutta</title>
+  <meta name="description" content="Essays, build notes, and experiments from Suham Dutta. A running collection of short entries on making software and shipping it.">
+  <link rel="icon" href="./assets/favicon.svg">
+  <meta name="theme-color" content="#121714">
+  <link rel="canonical" href="./blog.html">
+  <link rel="stylesheet" href="./src/css/tokens.css">
+  <link rel="stylesheet" href="./src/css/base.css">
+  <link rel="stylesheet" href="./src/css/blog.css">
+</head>
+<body>
+  <a class="skip-link" href="#blog-grid">Skip to entries</a>
+
+  <header class="blog-topbar">
+    <div class="container blog-topbar-inner">
+      <a class="blog-brand" href="./index.html" aria-label="Suham Dutta, back to portfolio">
+        <span class="blog-monogram" aria-hidden="true">SD/</span>
+        <span class="blog-brand-text">
+          <strong>Suham Dutta</strong>
+          <span>Journal</span>
+        </span>
+      </a>
+      <nav class="blog-nav" aria-label="Main">
+        <a href="./index.html">Portfolio</a>
+        <a href="./blog.html" aria-current="page">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="blog-hero">
+      <div class="blog-hero-orbit" aria-hidden="true"></div>
+      <div class="container blog-hero-inner">
+        <p class="blog-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Journal</p>
+        <h1 class="blog-title">Field <em>notes.</em></h1>
+        <p class="blog-dek">Short essays on writing software, building for the web, and learning how systems work.</p>
+        <div class="blog-hero-meta">
+          <span class="blog-pill" id="blog-count">0 entries indexed</span>
+          <span class="blog-sep" aria-hidden="true">/</span>
+          <span class="blog-status" id="blog-status">Loading entries…</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="blog-index">
+      <div class="container">
+        <div class="blog-section-head">
+          <h2 class="blog-section-title">Latest entries</h2>
+        </div>
+        <div class="blog-grid" id="blog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="blog-footer">
+    <div class="container blog-footer-inner">
+      <span>© <span id="year">2026</span> Suham Dutta</span>
+      <a href="./index.html">Back to portfolio</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/blog.js"></script>
+</body>
+</html>

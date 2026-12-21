@@ -30,6 +30,13 @@ This setup assumes the site is hosted at the domain root, not a repository subpa
 ## Other site files
 
 - `index.html`: root redirect
-- `portfolio.html`: portfolio
+- `portfolio.html`: compatibility redirect to `/portfolio/`
+- `portfolio/`: interactive portfolio with its own assets and local servers
+- `/blog/`: entry point for the portfolio journal at `/portfolio/blog.html`
+
+GitHub Pages serves the journal from
+`portfolio/resources/blogs/manifest.json`. After adding or editing a post, run
+`cd portfolio && npm run index:blogs` and commit the regenerated manifest.
+Run `npm run check` from the same directory to check the portfolio modules.
 - `404.html`: GitHub Pages fallback router
 - `coming-soon.html`: future app placeholder

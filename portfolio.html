@@ -3,58 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
-  <meta name="description" content="Suham — student interested in computer science, technology, philosophy, literature and music.">
-  <title>Suham</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <title>Suham Dutta — Portfolio</title>
+  <link rel="canonical" href="/portfolio/">
   <link rel="icon" href="assets/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-  <link rel="manifest" href="assets/site.webmanifest">
-  <script src="assets/js/main.js" defer></script>
+  <script>
+    const destination = new URL("portfolio/", location.href);
+    destination.search = location.search;
+    destination.hash = location.hash;
+    location.replace(destination.href);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=portfolio/"></noscript>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#interests">Interests</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-  <main>
-    <section class="hero section-wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">On the web</p>
-        <h1><span>Suham.</span></h1>
-      </div>
-    </section>
-    <section class="content-section section-wrap" id="interests">
-      <ul class="plain-list interests-list">
-        <li>Computer science</li><li>Technology</li><li>Philosophy</li><li>Literature</li><li>Music</li>
-      </ul>
-    </section>
-    <section class="content-section section-wrap" id="skills">
-      <div class="skills-grid">
-        <div><h3>Programming</h3><p>C <span>·</span> C++ <span>·</span> Python</p></div>
-        <div><h3>Web</h3><p>HTML <span>·</span> CSS</p></div>
-        <div><h3>Other</h3><p>Linux <span>·</span> Godot</p></div>
-      </div>
-    </section>
-    <section class="content-section section-wrap contact-section" id="contact">
-      <div class="section-heading"><h2>Contact</h2><span class="section-rule"></span></div>
-      <a class="email-link" href="mailto:suham@disroot.org">suham@disroot.org</a>
-      <div class="social-links">
-        <a href="https://github.com/suhamofalltrades/" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-        <a href="https://www.instagram.com/suhamdgaf/" target="_blank" rel="noreferrer">Instagram <span>↗</span></a>
-        <a href="https://www.last.fm/user/suhamdgaf/" target="_blank" rel="noreferrer">Last.fm <span>↗</span></a>
-        <a href="https://leetcode.com/u/suhamofalltrades/" target="_blank" rel="noreferrer">Leetcode <span>↗</span></a>
-      </div>
-    </section>
-  </main>
-  <footer class="footer section-wrap"><span>© <span id="year"></span> Suham</span><a href="#top">Back to top ↑</a></footer>
+  <p>Continue to <a href="portfolio/">Suham’s portfolio</a>.</p>
 </body>
 </html>
