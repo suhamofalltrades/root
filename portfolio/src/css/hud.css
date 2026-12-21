@@ -1,11 +1,8 @@
 :root {
   color-scheme: dark;
-  --theme-color: #a92442;
-  --accent: #dec0c9;
-  --tinted-surface: #261820;
-  --ink: #faf5ef;
-  --muted: #c8bfc1;
-  --line: #faf5ef29;
+  --ink: var(--site-text);
+  --muted: var(--site-muted);
+  --line: var(--site-line);
   --panel: color-mix(in srgb, var(--tinted-surface) 91%, transparent);
   --edge: clamp(13px, 2.4vw, 40px);
   --top: max(14px, env(safe-area-inset-top));
@@ -20,7 +17,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
-body { background: #1b191e; color: var(--ink); font: 15px/1.5 var(--font-sans); }
+body { background: var(--site-bg); color: var(--ink); font: 15px/1.5 var(--font-sans); }
 button, input, a { font: inherit; }
 button, a[class] { -webkit-tap-highlight-color: transparent; }
 button {
@@ -407,16 +404,16 @@ dialog::backdrop { background: #130f17a8; }
   color-scheme: dark;
   overflow-y: auto;
   overflow-x: hidden;
-  --paper: #121117;
-  --print: #f6edf3;
-  --print-muted: #c5b9c7;
-  --print-line: #ffffff2a;
+  --paper: var(--site-bg);
+  --print: var(--site-text);
+  --print-muted: var(--site-muted);
+  --print-line: var(--site-line);
   --print-accent: var(--accent);
   background:
     radial-gradient(ellipse at 78% 8%, color-mix(in srgb, var(--theme-color) 17%, #121117), transparent 38rem),
     var(--paper);
 }
-.reader-bar { background: #121117ed; }
+.reader-bar { background: color-mix(in srgb, var(--site-bg) 93%, transparent); }
 .reader-bar::after {
   content: ""; position: absolute; bottom: -1px; height: 2px; width: 100%;
   background: var(--accent); transform: scaleX(var(--reading, 0)); transform-origin: left;

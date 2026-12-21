@@ -172,7 +172,7 @@ img {
   right: -18%;
   width: min(70vw, 760px);
   aspect-ratio: 1;
-  border: 1px solid rgba(139, 0, 0, 0.38);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   border-radius: 50%;
   pointer-events: none;
   animation: orbit-spin 80s linear infinite;
@@ -182,7 +182,7 @@ img {
   content: '';
   position: absolute;
   inset: 12%;
-  border: 1px dashed rgba(217, 74, 74, 0.18);
+  border: 1px dashed color-mix(in srgb, var(--accent) 18%, transparent);
   border-radius: 50%;
 }
 
@@ -196,7 +196,7 @@ img {
   margin-left: -4px;
   border-radius: 50%;
   background: var(--color-crimson-bright);
-  box-shadow: 0 0 24px rgba(217, 74, 74, 0.7);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 .blog-hero-inner {
@@ -237,7 +237,7 @@ img {
 .blog-title em {
   color: var(--color-crimson-bright);
   font-style: normal;
-  text-shadow: 0 0 44px rgba(139, 0, 0, 0.45);
+  text-shadow: 0 0 44px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .blog-dek {
@@ -339,7 +339,7 @@ img {
 }
 
 .blog-status.is-error::before {
-  background: #ff6b6b;
+  background: var(--site-error);
 }
 
 .blog-grid {
@@ -370,7 +370,7 @@ img {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(115deg, transparent 35%, rgba(217, 74, 74, 0.1) 50%, transparent 65%);
+  background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--accent) 10%, transparent) 50%, transparent 65%);
   transform: translateX(-120%);
   transition: transform 900ms var(--ease-out);
 }
@@ -562,7 +562,7 @@ img {
 .card-trigger:hover .card-toggle,
 .card-trigger[aria-expanded='true'] .card-toggle {
   border-color: var(--color-crimson-bright);
-  background: rgba(139, 0, 0, 0.18);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .card-trigger[aria-expanded='true'] .card-toggle::before {
@@ -816,8 +816,8 @@ img {
 }
 
 .blog-state--error {
-  border-color: rgba(217, 74, 74, 0.5);
-  background: rgba(139, 0, 0, 0.12);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .blog-state-note {
@@ -1010,7 +1010,7 @@ code {
 .post-hero::after {
   top: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(217, 74, 74, 0.7), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 70%, transparent), transparent);
   transform: translateX(-120%);
 }
 
@@ -1162,7 +1162,7 @@ body[data-anim='pulse'] .post-kicker .pulse-dot {
   margin: 2rem 0;
   padding: 1rem 1.25rem;
   border-left: 3px solid var(--color-crimson);
-  background: rgba(139, 0, 0, 0.12);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--color-text-muted);
 }
 
@@ -1247,13 +1247,13 @@ body[data-anim='pulse'] .post-kicker .pulse-dot {
 
 @keyframes pulse-dot {
   0% {
-    box-shadow: 0 0 0 0 rgba(217, 74, 74, 0.55);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(217, 74, 74, 0);
+    box-shadow: 0 0 0 10px transparent;
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(217, 74, 74, 0);
+    box-shadow: 0 0 0 0 transparent;
   }
 }
 
@@ -1433,20 +1433,6 @@ body[data-anim='pulse'] .post-kicker .pulse-dot {
 }
 /* Journal palette */
 :root {
-  --color-bg-base: color-mix(in srgb, var(--tinted-surface, #261820) 45%, #151419);
-  --color-bg-surface: var(--tinted-surface, #261820);
-  --color-bg-elevated: #312334;
-  --color-crimson: var(--theme-color, #a92442);
-  --color-burgundy: #442333;
-  --color-crimson-bright: var(--accent, #f0bac8);
-  --color-crimson-subtle: color-mix(in srgb, var(--color-crimson-bright) 11%, transparent);
-  --border-crimson: color-mix(in srgb, var(--color-crimson-bright) 42%, transparent);
-  --color-text-primary: #faf3ef;
-  --color-text-muted: #d0c0c6;
-  --color-text-dim: #b49fa9;
-  --border-subtle: #fae8ec29;
-  --border-medium: #fae8ec4a;
-  --font-display: "Space Grotesk", Inter, Arial, sans-serif;
   --radius-lg: 5px;
   --radius-md: 5px;
   --radius-sm: 4px;
@@ -1458,7 +1444,7 @@ body[data-anim='pulse'] .post-kicker .pulse-dot {
   width: 34px;
   height: 34px;
   border-radius: 4px;
-  color: #251b25;
+  color: var(--site-on-accent);
   background: var(--color-crimson-bright);
   font: 700 13px var(--font-mono);
   letter-spacing: -.12em;
@@ -1476,6 +1462,6 @@ body[data-anim='pulse'] .post-kicker .pulse-dot {
 .blog-card::before { background: linear-gradient(115deg, transparent 35%, var(--color-crimson-subtle) 50%, transparent 65%); }
 .blog-card:hover { border-color: var(--border-crimson); }
 .blog-section-title { font-size: clamp(29px, 4vw, 48px); letter-spacing: -.065em; }
-.blog-btn--primary { color: #251b25; background: var(--color-crimson-bright); }
-.blog-btn--primary:hover { color: #251b25; background: var(--color-text-primary); }
+.blog-btn--primary { color: var(--site-on-accent); background: var(--color-crimson-bright); }
+.blog-btn--primary:hover { color: var(--site-on-accent); background: var(--color-text-primary); }
 :focus-visible { outline: 2px solid var(--color-crimson-bright); outline-offset: 3px; }

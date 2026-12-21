@@ -2,9 +2,7 @@
  * Reading page behaviour: progress rail, sticky contents, scrollspy.
  */
 
-import { applyTheme, loadTheme } from './data/themes.js';
-
-applyTheme(loadTheme());
+import './theme-page.js';
 
 function slugify(value) {
   return String(value ?? '')

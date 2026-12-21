@@ -6,9 +6,7 @@
  * tapping the card expands an in-place detail panel.
  */
 
-import { applyTheme, loadTheme } from './data/themes.js';
-
-applyTheme(loadTheme());
+import './theme-page.js';
 
 const PAGE_ROOT = new URL('../', import.meta.url);
 const API_URL = new URL('api/blogs', PAGE_ROOT);

@@ -1,4 +1,4 @@
-import { PRESETS, applyTheme, resolveTheme } from '../data/themes.js';
+import { PRESETS, applyTheme, resolveTheme, saveTheme } from '../data/themes.js';
 import { UNITS_PER_METRE, VEHICLES } from '../data/vehicles.js';
 import { drawMap } from '../world/perspective.js';
 import { buildReader, esc } from './reader.js';
@@ -221,12 +221,20 @@ export class HudController {
     update();
   }
 
-  setColor(color) {
+  setColor(color, { persist = true, syncText = true } = {}) {
     this.theme = resolveTheme(color);
     applyTheme(this.theme);
     this.renderer.setTheme(this.theme);
     this.sound.setTheme(this.theme.weather);
-    try { localStorage.setItem('portfolio-color', this.theme.color); } catch {}
+    if (persist) saveTheme(this.theme);
+    if (this.modal.open && this.modal.dataset.view === 'appearance') {
+      byId('theme-color').value = this.theme.color;
+      if (syncText) byId('theme-value').value = this.theme.color;
+      byId('weather-description').textContent = this.theme.label;
+      for (const button of this.body.querySelectorAll('[data-color]')) {
+        button.setAttribute('aria-pressed', String(button.dataset.color === this.theme.color));
+      }
+    }
     this.drawMinimap();
     const canvas = byId('reader-map');
     drawMap(canvas.getContext('2d'), this.world, this.physics, this.theme, canvas.width, canvas.height);
@@ -257,15 +265,8 @@ export class HudController {
     this.modal.dataset.view = 'appearance';
     const picker = byId('theme-color');
     const hex = byId('theme-value');
-    const readout = byId('weather-description');
     const presets = [...this.body.querySelectorAll('[data-color]')];
-    const change = (color, syncText = true) => {
-      this.setColor(color);
-      picker.value = this.theme.color;
-      if (syncText) hex.value = this.theme.color;
-      if (readout.textContent !== this.theme.label) readout.textContent = this.theme.label;
-      for (const button of presets) button.setAttribute('aria-pressed', String(button.dataset.color === this.theme.color));
-    };
+    const change = (color, syncText = true) => this.setColor(color, { syncText });
     presets.forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.color === this.theme.color));
       button.onclick = () => change(button.dataset.color);

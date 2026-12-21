@@ -1,3 +1,5 @@
+export const THEME_STORAGE_KEY = 'portfolio-color';
+
 export const PRESETS = {
   crimson: { name: 'Crimson', color: '#a92442' },
   forest: { name: 'Forest', color: '#397c52' },
@@ -61,7 +63,7 @@ export function resolveTheme(value) {
 }
 
 export function loadTheme() {
-  try { return resolveTheme(localStorage.getItem('portfolio-color')); }
+  try { return resolveTheme(localStorage.getItem(THEME_STORAGE_KEY)); }
   catch { return resolveTheme(); }
 }
 
@@ -71,4 +73,19 @@ export function applyTheme(theme) {
   root.style.setProperty('--theme-color', theme.color);
   root.style.setProperty('--tinted-surface', theme.deep);
   root.dataset.weather = theme.weather;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme.deep);
+}
+
+
+export function saveTheme(theme) {
+  try { localStorage.setItem(THEME_STORAGE_KEY, theme.color); } catch {}
+}
+
+export function watchTheme(update = applyTheme) {
+  window.addEventListener('storage', event => {
+    if (event.key === THEME_STORAGE_KEY || event.key === null) update(loadTheme());
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) update(loadTheme());
+  });
 }

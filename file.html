@@ -4,29 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#1a1319">
   <meta name="robots" content="noindex">
   <title>Processing download</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="icon" href="assets/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="assets/site.webmanifest">
   <style>
-    :root {
-      --bg: #09090b;
-      --red: #681c25;
-      --red-light: #a33a46;
-      --text: #f0eeee;
-      --muted: #a09a9b;
-      --line: #292326;
-      --sans: "Manrope", sans-serif;
-      --mono: "DM Mono", monospace;
-    }
+    @import url("/portfolio/src/css/tokens.css");
+    @import url("/assets/css/utility-theme.css");
 
     * { box-sizing: border-box; }
 
@@ -62,8 +51,8 @@
       place-items: center;
       width: 30px;
       height: 30px;
-      background: var(--red);
-      color: white;
+      background: var(--accent);
+      color: var(--site-on-accent);
       font-size: 16px;
       border-radius: 2px;
     }
@@ -73,7 +62,7 @@
     .card {
       padding: 34px;
       border: 1px solid var(--line);
-      background: #0e0d0f;
+      background: var(--site-surface);
     }
 
     .eyebrow {
@@ -97,11 +86,14 @@
     }
 
     h1 {
+      font-family: var(--font-display);
       margin: 0;
       font-size: clamp(27px, 7vw, 36px);
       line-height: 1.15;
       letter-spacing: -.055em;
     }
+
+    .description:empty { display: none; }
 
     .description {
       margin: 14px 0 28px;
@@ -114,20 +106,21 @@
       display: flex;
       justify-content: space-between;
       margin-top: 17px;
-      color: #716b6d;
+      color: var(--site-dim);
       font-family: var(--mono);
       font-size: 9px;
       letter-spacing: .08em;
       text-transform: uppercase;
     }
 
-    .error h1 { color: var(--red-light); }
+    .error h1 { color: var(--site-error); }
 
     @media (max-width: 480px) {
       .card { padding: 26px 22px; }
       .wordmark { margin-bottom: 30px; }
     }
   </style>
+  <script type="module" src="/portfolio/src/theme-page.js"></script>
 </head>
 
 <body>
@@ -145,8 +138,9 @@
         Download is being processed<span style="color:var(--red-light)">.</span>
       </h1>
 
+      <p class="description" id="status" role="status"></p>
       <div class="footer">
-        <span>suham</span>
+        <span>suham</span><span id="state"></span>
       </div>
     </section>
   </main>

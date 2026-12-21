@@ -1,0 +1,17 @@
+:root {
+  --bg: var(--site-bg);
+  --surface: var(--site-surface);
+  --surface-2: var(--site-elevated);
+  --line: var(--site-line);
+  --text: var(--site-text);
+  --muted: var(--site-muted);
+  --red: var(--theme-color);
+  --red-light: var(--accent);
+  --mono: var(--font-mono);
+  --sans: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

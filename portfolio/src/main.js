@@ -3,7 +3,7 @@ import { skills } from './data/skills.js';
 import { projects } from './data/projects.js';
 import { interests } from './data/interests.js';
 import { socialLinks } from './data/socials.js';
-import { applyTheme, loadTheme } from './data/themes.js';
+import { applyTheme, loadTheme, watchTheme } from './data/themes.js';
 import { VEHICLES } from './data/vehicles.js';
 import { PhysicsWorld } from './engine/physics.js';
 import { InputController } from './engine/input.js';
@@ -29,6 +29,7 @@ const renderer = context
   ? new PerspectiveRenderer(canvas, physics, world, theme, context)
   : new MapRenderer(canvas, physics, world, theme);
 const hud = new HudController({ data: { profile, skills, projects, interests, socialLinks }, world, physics, renderer, theme, sound });
+watchTheme(next => hud.setColor(next.color, { persist: false }));
 
 const input = new InputController({
   garage: () => hud.openGarage(),

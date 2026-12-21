@@ -27,25 +27,37 @@
    ========================================================================== */
 
 :root {
-  /* Core Brand & Surface Palette */
-  --color-crimson: #8b0000;
-  --color-burgundy: #5c0011;
-  --color-crimson-bright: #d94a4a; /* Accessible crimson tint for small text on dark bg */
-  --color-crimson-glow: color-mix(in srgb, var(--color-crimson) 28%, transparent);
-  --color-crimson-subtle: color-mix(in srgb, var(--color-crimson) 12%, transparent);
+  color-scheme: dark;
+  --theme-color: #a92442;
+  --accent: #dfaab3;
+  --tinted-surface: #301921;
+  --site-bg: color-mix(in srgb, var(--tinted-surface) 28%, #121117);
+  --site-surface: var(--tinted-surface);
+  --site-elevated: color-mix(in srgb, var(--site-surface) 86%, var(--accent));
+  --site-input: color-mix(in srgb, var(--site-bg) 83%, #09090d);
+  --site-text: #faf5ef;
+  --site-muted: #c8bfc1;
+  --site-dim: #b2a7ae;
+  --site-line: color-mix(in srgb, var(--site-text) 17%, transparent);
+  --site-line-strong: color-mix(in srgb, var(--site-text) 29%, transparent);
+  --site-on-accent: #221a21;
+  --site-error: #ff9ba5;
+  --site-success: #9fe0bc;
 
-  --color-bg-base: #090909;
-  --color-bg-surface: #141414;
-  --color-bg-elevated: #202020;
-
-  --color-text-primary: #f2eeee;
-  --color-text-muted: #a0a0a0;
-  --color-text-dim: #737373;
-
-  /* Borders & Dividers */
-  --border-subtle: rgba(242, 238, 238, 0.08);
-  --border-medium: rgba(242, 238, 238, 0.14);
-  --border-crimson: color-mix(in srgb, var(--color-crimson) 55%, transparent);
+  --color-crimson: var(--theme-color);
+  --color-burgundy: color-mix(in srgb, var(--theme-color) 26%, var(--site-surface));
+  --color-crimson-bright: var(--accent);
+  --color-crimson-glow: color-mix(in srgb, var(--theme-color) 28%, transparent);
+  --color-crimson-subtle: color-mix(in srgb, var(--accent) 12%, transparent);
+  --color-bg-base: var(--site-bg);
+  --color-bg-surface: var(--site-surface);
+  --color-bg-elevated: var(--site-elevated);
+  --color-text-primary: var(--site-text);
+  --color-text-muted: var(--site-muted);
+  --color-text-dim: var(--site-dim);
+  --border-subtle: var(--site-line);
+  --border-medium: var(--site-line-strong);
+  --border-crimson: color-mix(in srgb, var(--accent) 42%, transparent);
 
   /* Typography */
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
