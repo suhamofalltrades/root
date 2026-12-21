@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://suham.is-not.cool/portfolio/sitemap.xml
