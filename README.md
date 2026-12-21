@@ -4,8 +4,9 @@ Static GitHub Pages site with a Supabase-backed URL shortcut manager.
 
 ## Shortcut system
 
-- `/web/{slug}` looks up a shortcut in the Supabase `public.shortcuts` table and redirects.
-- `/web/admin` opens the management dashboard.
+- `/w/{slug}` looks up a shortcut in the Supabase `public.shortcuts` table and redirects.
+- `/w/admin` opens the management dashboard.
+- Existing `/web/{slug}` URLs also resolve, including `/web/admin`.
 - Admin login uses the Supabase Auth user created manually in the project.
 - Shortcut changes are written directly to Supabase; no GitHub redeployment is needed.
 
@@ -23,7 +24,7 @@ Enable RLS. Public read access is needed for redirect lookups. Insert, update an
 
 ## GitHub Pages
 
-Publish from the `main` branch and repository root. Set the custom domain in GitHub Pages. The root-level `404.html` handles `/web/{slug}` and forwards the slug to `web.html`.
+Publish from the `main` branch and repository root. Set the custom domain in GitHub Pages. The root-level `404.html` handles `/w/{slug}` and forwards the slug to `web.html`.
 
 This setup assumes the site is hosted at the domain root, not a repository subpath.
 

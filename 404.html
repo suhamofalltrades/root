@@ -20,8 +20,9 @@
         "/projects": "coming-soon.html?app=projects",
         "/blog": "portfolio/blog.html"
       };
-      if (path.indexOf("/web/") === 0) {
-        var slug = path.slice(5).split("/")[0];
+      var webShortcut = path.match(/^\/(?:w|web)\/([^/]+)/);
+      if (webShortcut) {
+        var slug = webShortcut[1];
         location.replace(base + "web.html?slug=" + encodeURIComponent(slug));
         return;
       }

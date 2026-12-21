@@ -22,7 +22,7 @@ async function resolveShortcut() {
 
   if (!slug) {
     title.textContent = 'No shortcut specified.';
-    message.textContent = 'Use a path such as /web/gh.';
+    message.textContent = 'Use a path such as /w/gh.';
     return;
   }
   if (!/^[a-z0-9][a-z0-9_-]{0,39}$/.test(slug)) {
@@ -242,7 +242,7 @@ function initAdmin() {
       actions.className = 'row-actions';
 
       const copyButton = makeAction('Copy', () => {
-        const url = `${location.origin}/web/${encodeURIComponent(item.slug)}`;
+        const url = `${location.origin}/w/${encodeURIComponent(item.slug)}`;
         navigator.clipboard.writeText(url)
           .then(() => setStatus(listStatus, `Copied ${url}`, 'success'))
           .catch(() => setStatus(listStatus, 'Could not access clipboard. Copy the URL from the address bar format.', 'error'));
@@ -252,14 +252,14 @@ function initAdmin() {
         slugInput.value = item.slug;
         destinationInput.value = item.destination;
         slugInput.disabled = true;
-        formTitle.textContent = `Edit /web/${item.slug}`;
+        formTitle.textContent = `Edit /w/${item.slug}`;
         saveButton.textContent = 'Save changes';
         cancelButton.hidden = false;
         setStatus(formStatus, '');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
       const deleteButton = makeAction('Delete', async () => {
-        if (!confirm(`Delete /web/${item.slug}?`)) return;
+        if (!confirm(`Delete /w/${item.slug}?`)) return;
         deleteButton.disabled = true;
         const { error: deleteError } = await supabase.from('shortcuts').delete().eq('slug', item.slug);
         if (deleteError) {
@@ -267,7 +267,7 @@ function initAdmin() {
           deleteButton.disabled = false;
         } else {
           if (editingSlug === item.slug) resetForm();
-          setStatus(listStatus, `Deleted /web/${item.slug}.`, 'success');
+          setStatus(listStatus, `Deleted /w/${item.slug}.`, 'success');
           loadShortcuts();
         }
       });
