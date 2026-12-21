@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Terminal Window Frame -->
+  <rect x="2" y="4" width="60" height="56" rx="9" fill="#090909" stroke="#8B0000" stroke-width="2.5"/>
+  <!-- Top Terminal Titlebar -->
+  <path d="M3 16H61" stroke="rgba(242,238,238,0.16)" stroke-width="1.5"/>
+  <circle cx="11" cy="10" r="2.2" fill="#d94a4a"/>
+  <circle cx="18" cy="10" r="2.2" fill="#737373"/>
+  <circle cx="25" cy="10" r="2.2" fill="#404040"/>
+  <!-- Prompt Chevron Left -->
+  <path d="M12 31L18 37L12 43" stroke="#d94a4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Centered Bold S -->
+  <path d="M39 27H29C26.7909 27 25 28.7909 25 31V33.5C25 35.7091 26.7909 37.5 29 37.5H35.5C37.7091 37.5 39.5 39.2909 39.5 41.5V44C39.5 46.2091 37.7091 48 35.5 48H25" stroke="#F2EEEE" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Terminal Cursor Underscore -->
+  <path d="M45 47H53" stroke="#d94a4a" stroke-width="3" stroke-linecap="round"/>
+</svg>
