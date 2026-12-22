@@ -59,7 +59,7 @@ export class PhysicsWorld {
     this.arrived = null;
     this.pathIndex = 0;
     this.routeReverse = false;
-    this.avoidance = { cooldown: 0, stalled: 0, backup: 0, path: null, attempts: 0 };
+    this.avoidance = { cooldown: 0, stalled: 0, backup: 0, path: null, attempts: 0, blocked: false };
   }
 
   goTo(id) {
@@ -71,7 +71,7 @@ export class PhysicsWorld {
     } else this.path = this.world.route(actor.x, actor.y, id);
     this.pathIndex = 0;
     this.routeReverse = false;
-    this.avoidance = { cooldown: 0, stalled: 0, backup: 0, path: null, attempts: 0 };
+    this.avoidance = { cooldown: 0, stalled: 0, backup: 0, path: null, attempts: 0, blocked: false };
     this.destination = this.path.length ? id : null;
     this.arrived = null;
   }
@@ -88,7 +88,7 @@ export class PhysicsWorld {
         const x = car.x + side.x * d, y = car.y + side.y * d;
         const surface = this.world.surfaceAt(x, y);
         const body = makeCircle(x, y, surface.height, 10.5, 2.55);
-        return !surface.water && ![...this.world.solids.near(body)].some(solid => contact(body, solid));
+        return this.validGroundBody(body) && !this.props.some(prop => contact(body, this.propBody(prop)));
       });
       if (offset === undefined) return false;
       Object.assign(this.walker, { x: car.x + side.x * offset, y: car.y + side.y * offset,
@@ -113,6 +113,10 @@ export class PhysicsWorld {
     this.vehicleId = id;
     const location = id === 'jet' ? takeoffSpawn : movingAircraft || former === 'jet' ? spawn : this.car;
     this.resetVehicle(location);
+    const body = this.actorBody(this.car);
+    if (id !== 'jet' && (!this.validGroundBody(body) || this.props.some(prop => contact(body, this.propBody(prop))))) {
+      this.resetVehicle(spawn);
+    }
   }
 
   guide(actor, input, dt) {
@@ -130,16 +134,18 @@ export class PhysicsWorld {
       const floor = this.world.surfaceAt(actor.x, actor.y).height;
       const ahead = this.world.surfaceAt(actor.x + Math.cos(actor.angle) * 105, actor.y + Math.sin(actor.angle) * 105).height;
       const level = Math.max(floor, ahead) + (drone && remaining < 70 ? 12 : drone ? 69 : 105);
-      if (remaining < (drone ? 19 : 68) && (!drone || actor.speed < 18)) {
+      if (remaining < (drone ? 8 : 68) && (!drone || !this.airborne && actor.speed < 4)) {
         const stop = this.destination;
         this.cancelRoute();
         this.arrived = stop;
-        return drone ? { throttle: 0, steer: 0, descend: true } : { throttle: .25, steer: 0 };
+        return drone ? { throttle: 0, steer: 0, brake: true } : { throttle: .25, steer: 0 };
       }
+      const offset = Math.min(remaining * 1.25, 64) * (drone && actor.z < level - 12 && remaining > 22 ? .25 : 1);
       return {
+        ...(drone ? { velocity: { x: Math.cos(targetAngle) * offset, y: Math.sin(targetAngle) * offset } } : {}),
         steer: this.airborne || drone ? clamp(diff * 1.34, -1, 1) : 0,
         throttle: drone ? Math.min(.94, remaining / 87) * Math.max(.09, Math.cos(diff)) : 1,
-        boost: actor.z < level - 3 && (!drone || remaining > 30), descend: drone && actor.z > level + 8,
+        boost: actor.z < level - 3 && (!drone || remaining > 30), descend: drone && (remaining < 10 && actor.speed < 9 && actor.z > floor || actor.z > level + 8),
       };
     }
     if (remaining < (this.walking ? 5 : 12) && actor.speed < 8) {
@@ -150,7 +156,7 @@ export class PhysicsWorld {
       return null;
     }
     let nearest = Infinity;
-    const until = Math.min(this.path.length, this.pathIndex + 7);
+    const until = this.avoidance.path ? this.pathIndex : Math.min(this.path.length, this.pathIndex + 5);
     const start = this.pathIndex;
     for (let i = start; i < until; i++) {
       const point = this.path[i];
@@ -164,84 +170,140 @@ export class PhysicsWorld {
     const lookAhead = this.walking ? 1 : 3 + Math.floor(actor.speed / 30);
     const index = Math.min(this.path.length - 1, this.pathIndex + lookAhead);
     const state = this.avoidance;
-    const groundCar = !this.walking;
     let point = this.path[index];
-    if (groundCar) {
+    if (!this.walking) {
       state.cooldown -= dt;
-      state.stalled = actor.speed < 2.8 && remaining > 15 ? state.stalled + dt : 0;
+      if (state.turnaround) {
+        state.turnaround.time -= dt;
+        const target = this.path[Math.min(this.path.length - 1, this.pathIndex + 7)];
+        const diff = angleDiff(actor.angle, Math.atan2(target.y - actor.y, target.x - actor.x));
+        if (state.turnaround.time > 0 && Math.abs(diff) > .85) {
+          return { throttle: .8, steer: state.turnaround.direction, brake: actor.speed > 20 && actor.vx * Math.cos(actor.angle) + actor.vy * Math.sin(actor.angle) > 0, maneuver: true };
+        }
+        state.turnaround = null;
+        state.turnaroundIndex = this.pathIndex;
+        state.stalled = 0;
+        this.routeReverse = false;
+      }
       if (state.backup > 0) {
         state.backup -= dt;
-        return { throttle: -.76, steer: state.turn, brake: false, maneuver: true };
+        return { throttle: state.recoveryThrottle, steer: state.turn, brake: !state.recoveryThrottle, maneuver: true };
       }
-      if (state.path?.points.length && Math.hypot(actor.x-state.path.points[0].x, actor.y-state.path.points[0].y) < 13) {
+      if (state.path && Math.hypot(actor.x - state.path.points[0].x, actor.y - state.path.points[0].y) < 9) {
         state.path.points.shift();
         if (!state.path.points.length) {
           this.pathIndex = state.path.resume;
           state.path = null;
+          point = this.path[Math.min(this.path.length - 1, this.pathIndex + 2)];
         }
       }
-      const width = this.spec.width / 2 + 1.9;
-      const candidates = this.path.slice(this.pathIndex + 2, this.pathIndex + 20)
-        .map((point,i) => ({point,index:this.pathIndex+2+i})).reverse();
-      if (!candidates.length) candidates.push({point:end,index:this.path.length-1});
-      const probe = state.path?.points[0] ?? this.path[Math.min(this.path.length - 1,this.pathIndex+2)];
-      if (state.path) {
-        const distance = Math.hypot(actor.x - probe.x, actor.y - probe.y);
-        if (probe !== state.bestPoint || distance < state.bestDistance - 2.2) {
-          state.bestPoint = probe;
-          state.bestDistance = distance;
-          state.wait = 0;
-        } else state.wait += dt;
-        if (state.wait > 4.2) state.stalled = Math.max(state.stalled, 1.36);
+      if (this.pathIndex >= (state.recoveryIndex ?? 0) + 16) {
+        state.recoveryIndex = this.pathIndex;
+        state.attempts = 0;
       }
+      const probe = state.path?.points[0] ?? this.path[Math.min(this.path.length - 1, this.pathIndex + 1)];
+      const distance = Math.hypot(actor.x - probe.x, actor.y - probe.y);
+      if (probe !== state.bestPoint || distance < state.bestDistance - 2) {
+        state.bestPoint = probe;
+        state.bestDistance = distance;
+        state.stalled = 0;
+      } else state.stalled += dt;
       if (state.cooldown <= 0) {
-        state.cooldown = .38;
+        state.cooldown = .3;
         const props = this.props.map(prop => this.propBody(prop));
-        const centerline = this.path.slice(this.pathIndex + 1, this.pathIndex + 16);
-        const blocked = !state.path && centerline.some(node =>
-          !roadClear(this.world, props, node, node, this.spec.width / 2 + .45, true));
-        if (blocked || state.stalled > 1.35) {
-          const detour = findDetour(this.world, props, actor, candidates, width + 2.6);
-          if (detour && !state.path) {
+        const width = this.actorBody(actor).width + .45;
+        const clear = (from, to, margin = width) => roadClear(this.world, props, from, to, margin);
+        const centerline = this.path.slice(this.pathIndex + 1, this.pathIndex + 11);
+        const blocked = state.path ? !clear(actor, probe) : centerline.some((node, i) =>
+          !clear(i ? centerline[i - 1] : actor, node));
+        state.blocked = blocked;
+        const stuck = state.stalled > 2.6;
+        if (blocked || stuck) {
+          const candidates = this.path.slice(this.pathIndex + 1, this.pathIndex + 20)
+            .map((point, i) => ({ point, index: this.pathIndex + 1 + i }));
+          if (!candidates.length) candidates.push({ point: end, index: this.path.length - 1 });
+          const detour = !stuck && findDetour(this.world, props, actor, candidates, width + (state.attempts ? 1.4 : 2.5));
+          if (detour) {
             state.path = detour;
-            state.stalled = 0;
-          } else if (state.stalled > 1.35) {
-            if (state.attempts >= 10) {
+            state.blocked = false;
+          } else if (stuck) {
+            if (state.attempts >= 6) {
               this.cancelRoute();
               this.routeBlocked = true;
-              return { throttle:0, steer:0, brake:true };
+              return { throttle: 0, steer: 0, brake: true };
             }
-            state.stalled = 0;
             state.path = null;
-            state.backup = 1.35 + Math.min(1.1,state.attempts*.20);
-            const side = angleDiff(actor.angle,Math.atan2(probe.y-actor.y,probe.x-actor.x)) < 0 ? 1 : -1;
-            state.turn = state.attempts++ % 2 ? -side : side;
-            return { throttle: -.76, steer: state.turn, brake: false, maneuver: true };
-          }
+            state.turnaround = 0;
+            state.stalled = 0;
+            state.blocked = false;
+            state.backup = 1.1;
+            const heading = actor.angle + Math.PI;
+            const side = angleDiff(actor.angle, Math.atan2(probe.y - actor.y, probe.x - actor.x)) < 0 ? 1 : -1;
+            const preferred = state.attempts++ % 2 ? -side : side;
+            const free = turn => clear(actor, {
+              x: actor.x + Math.cos(heading - turn * .48) * 15,
+              y: actor.y + Math.sin(heading - turn * .48) * 15,
+            });
+            const reverseTurn = [preferred, -preferred, 0].find(free);
+            if (reverseTurn !== undefined) {
+              state.turn = reverseTurn;
+              state.recoveryThrottle = -.58;
+            } else {
+              state.turn = -preferred;
+              const front = actor.angle + state.turn * .36;
+              const room = clear(actor, { x: actor.x + Math.cos(front) * 12, y: actor.y + Math.sin(front) * 12 });
+              state.recoveryThrottle = room ? .54 : 0;
+            }
+            return { throttle: state.recoveryThrottle, steer: state.turn, brake: !state.recoveryThrottle, maneuver: true };
+          } else state.cooldown = .6;
+        }
+        let safeIndex = index;
+        while (safeIndex > this.pathIndex + 1 && !clear(actor, this.path[safeIndex])) safeIndex--;
+        state.safeIndex = safeIndex;
+        if (!blocked && !state.path && this.routeReverse && distanceLeft > 110 &&
+            this.pathIndex > (state.turnaroundIndex ?? -12) + 10) {
+          const turn = Math.sign(angleDiff(actor.angle, Math.atan2(point.y - actor.y, point.x - actor.x))) || 1;
+          // Only commit to a forward turnaround when there is room outside the road.
+          const footprint = this.actorBody(actor).radius;
+          const clearTurn = direction => {
+            let previous = actor;
+            for (const [forward, sideways] of [[17, 4], [25, 16], [19, 30], [4, 36]]) {
+              const next = {
+                x: actor.x + Math.cos(actor.angle) * forward - Math.sin(actor.angle) * sideways * direction,
+                y: actor.y + Math.sin(actor.angle) * forward + Math.cos(actor.angle) * sideways * direction,
+              };
+              if (!clear(previous, next, footprint)) return false;
+              previous = next;
+            }
+            return true;
+          };
+          const direction = clearTurn(turn) ? turn : clearTurn(-turn) ? -turn : 0;
+          if (direction) state.turnaround = { direction, time: 6.5 };
         }
       }
-      point = state.path?.points[0] ?? point;
+      if (state.blocked) return { throttle: 0, steer: 0, brake: true };
+      point = state.path?.points[0] ?? this.path[Math.max(this.pathIndex, Math.min(index, state.safeIndex ?? index))];
     }
     const angle = Math.atan2(point.y - actor.y, point.x - actor.x);
     if (this.walking) return { angle, speed: Math.min(51, Math.max(remaining, distanceLeft) * 4.2) };
     const diff = angleDiff(actor.angle, angle);
-    const reverse = Math.abs(diff) > (state.path ? (this.routeReverse ? 1.28 : 1.88) : (this.routeReverse ? 1.36 : 1.92));
+    const reverse = Math.abs(diff) > (this.routeReverse ? 1.14 : 2.05);
     this.routeReverse = reverse;
     const steeringDiff = reverse ? angleDiff(actor.angle + Math.PI, angle) : diff;
-    const speed = Math.min(reverse ? 23 : state.path ? 30 : 69 / (1 + Math.abs(steeringDiff) * 1.45),
+    const speed = Math.min((reverse ? 18 : state.path ? 31 : 66) / (1 + Math.abs(steeringDiff) * 1.65),
       Math.sqrt(2 * 18 * Math.max(Math.max(remaining, distanceLeft) - 8, 1)));
     return {
       throttle: (reverse ? -1 : 1) * clamp((speed - actor.speed) / (state.path ? 7 : 13), .07, .82),
       steer: clamp(steeringDiff * (reverse ? -2.45 : 2.45), -1, 1),
       brake: actor.speed > speed + 3,
-      maneuver: Boolean(state.path),
+      maneuver: Boolean(state.path) || actor.speed < 22,
     };
   }
 
   step(dt, input, sound) {
     const actor = this.actor;
     const guided = this.guide(actor, input, dt);
-    const before = { x: actor.x, y: actor.y };
+    const before = { x: actor.x, y: actor.y, angle: actor.angle };
     if (this.walking) this.stepWalking(actor, input, guided, dt);
     else if (this.spec.flight) this.stepFlight(actor, guided ?? input, dt);
     else this.stepDriving(actor, guided ?? input, dt);
@@ -249,8 +311,6 @@ export class PhysicsWorld {
     actor.y += actor.vy * dt;
     this.stepProps(dt);
     this.resolvePosition(actor, before, sound);
-    actor.speed = Math.hypot(actor.vx, actor.vy);
-
     const surface = this.world.surfaceAt(actor.x, actor.y);
     if (this.walking) actor.z = surface.height;
     else if (this.spec.flight) {
@@ -270,6 +330,7 @@ export class PhysicsWorld {
       if (this.spec.flight === 'jet' && !actor.airborne) this.updateGround(actor, this.spec);
     } else this.updateGround(actor, this.spec, dt);
 
+    actor.speed = Math.hypot(actor.vx, actor.vy);
     const gate = this.activities.run?.index;
     const visited = this.activities.found.size;
     this.activities.step(dt, this);
@@ -285,7 +346,7 @@ export class PhysicsWorld {
   groundSamples(car, spec) {
     const f = Math.cos(car.angle), s = Math.sin(car.angle);
     const wheelbase = spec.wheelbase ?? 1;
-    const width = spec.tire && spec.width > 5 ? spec.width * .47 : 0;
+    const width = spec.tire && spec.width > 5 ? spec.width * (this.vehicleId === 'coupe' ? .43 : .47) : 0;
     const front = (spec.frontTrack ?? width * 2) / 2;
     const rear = (spec.rearTrack ?? width * 2) / 2;
     const floor = (fore, side) => this.world.surfaceAt(car.x + f * fore - s * side, car.y + s * fore + f * side).height;
@@ -297,9 +358,12 @@ export class PhysicsWorld {
     const middle = (fl + fr + rl + rr) / 4;
     const pitch = Math.atan2((fl + fr - rl - rr) / 2, wheelbase);
     const roll = front + rear ? Math.atan2((fr + rr - fl - rl) / 2, front + rear) : 0;
+    const overhang = spec.length * .44;
+    const chassis = Math.max(floor(0, 0), floor(overhang, 0) - pitch * overhang,
+      floor(-overhang, 0) + pitch * overhang);
     return {
       wheels, pitch: clamp(pitch, -.52, .52), roll: clamp(roll, -.44, .44),
-      center: Math.max(middle, floor(0, 0) - .24, Math.max(...wheels) - (this.vehicleId === 'truck' ? 2.8 : 1.45)),
+      center: Math.max(middle, chassis - .24, Math.max(...wheels) - (this.vehicleId === 'truck' ? 2.8 : 1.45)),
     };
   }
 
@@ -334,8 +398,8 @@ export class PhysicsWorld {
     if (drone) {
       car.angle += input.steer * dt * 1.67;
       const speed = input.brake ? 0 : input.throttle * (input.throttle < 0 ? limit * .39 : limit);
-      car.vx = lerp(car.vx, Math.cos(car.angle) * speed, blend(dt, .66));
-      car.vy = lerp(car.vy, Math.sin(car.angle) * speed, blend(dt, .66));
+      car.vx = lerp(car.vx, input.velocity?.x ?? Math.cos(car.angle) * speed, blend(dt, input.velocity || input.brake ? 2.5 : .66));
+      car.vy = lerp(car.vy, input.velocity?.y ?? Math.sin(car.angle) * speed, blend(dt, input.velocity || input.brake ? 2.5 : .66));
       car.vz = lerp(car.vz, lift * 33, blend(dt, 3.4));
       car.roll = lerp(car.roll, -input.steer * .29 * Math.min(car.speed / 36, 1), blend(dt, 4.6));
       car.pitch = lerp(car.pitch, input.throttle * -.25, blend(dt, 4.2));
@@ -421,9 +485,27 @@ export class PhysicsWorld {
       prop.sx, prop.sz, -prop.angle + Math.PI / 2), { vx: prop.vx, vy: prop.vy });
   }
 
+  boundBody(body) {
+    const { minX, maxX, minY, maxY } = this.world.bounds;
+    const x = clamp(body.x, minX + body.radius, maxX - body.radius);
+    const y = clamp(body.y, minY + body.radius, maxY - body.radius);
+    if (x !== body.x) body.vx = 0;
+    if (y !== body.y) body.vy = 0;
+    Object.assign(body, { x, y });
+  }
+
+  validGroundBody(body) {
+    const { minX, maxX, minY, maxY } = this.world.bounds;
+    const { x, y, radius } = body;
+    return x >= minX + radius && x <= maxX - radius && y >= minY + radius && y <= maxY - radius &&
+      !this.world.surfaceAt(x, y).water &&
+      ![...this.world.solids.near(body)].some(solid => contact(body, solid));
+  }
+
   stepProps(dt) {
     for (const prop of this.props) {
       if (Math.abs(prop.vx) + Math.abs(prop.vy) < .03) continue;
+      const previous = { x: prop.x, y: prop.y };
       const nx = prop.x + prop.vx * dt, ny = prop.y + prop.vy * dt;
       if (this.world.surfaceAt(nx, ny).water) {
         prop.vx = prop.vy = 0;
@@ -435,31 +517,47 @@ export class PhysicsWorld {
         const hit = contact(body, solid);
         if (hit) resolveContact(body, solid, hit, 1, 0);
       }
+      if (this.walking) {
+        const parked = this.actorBody(this.car, this.spec, false);
+        const hit = contact(body, parked);
+        if (hit) resolveContact(body, parked, hit, 1, 0);
+      }
       for (const other of this.props) {
         if (other === prop) continue;
         const next = this.propBody(other);
         const hit = contact(body, next);
         if (hit) {
-          resolveContact(body, next, hit, 1 / prop.sy, 1 / other.sy);
-          Object.assign(other, { x: next.x, y: next.y, vx: next.vx, vy: next.vy });
+          this.pushProp(body, other, next, hit, 1 / prop.sy, 1 / other.sy);
         }
       }
+      this.boundBody(body);
+      body.z = this.world.surfaceAt(body.x, body.y).height;
+      if (!this.validGroundBody(body)) Object.assign(body, { ...previous, vx: 0, vy: 0 });
       const friction = Math.exp(-dt * 3.8);
       Object.assign(prop, { x: body.x, y: body.y, vx: body.vx * friction, vy: body.vy * friction });
     }
+  }
+
+  pushProp(body, prop, target, hit, inverseMass, inversePropMass) {
+    const movedBody = { ...body };
+    const movedProp = { ...target };
+    const impact = resolveContact(movedBody, movedProp, hit, inverseMass, inversePropMass);
+    movedProp.z = this.world.surfaceAt(movedProp.x, movedProp.y).height;
+    if (!this.validGroundBody(movedProp) ||
+        this.walking && contact(movedProp, this.actorBody(this.car, this.spec, false)) ||
+        this.props.some(other => other !== prop && contact(movedProp, this.propBody(other)))) {
+      return resolveContact(body, target, hit, inverseMass, 0);
+    }
+    Object.assign(body, movedBody);
+    Object.assign(prop, { x: movedProp.x, y: movedProp.y, vx: movedProp.vx, vy: movedProp.vy });
+    return impact;
   }
 
   resolvePosition(actor, before, sound) {
     const body = this.actorBody(actor);
     body.vx = actor.vx;
     body.vy = actor.vy;
-    const bounds = this.world.bounds;
-    const radius = body.radius;
-    const limitX = clamp(body.x, bounds.minX + radius, bounds.maxX - radius);
-    const limitY = clamp(body.y, bounds.minY + radius, bounds.maxY - radius);
-    if (limitX !== body.x) body.vx = 0;
-    if (limitY !== body.y) body.vy = 0;
-    Object.assign(body, { x: limitX, y: limitY });
+    this.boundBody(body);
 
     const mass = this.walking ? .08 : this.spec.mass;
     let impact = 0;
@@ -477,13 +575,10 @@ export class PhysicsWorld {
         const target = this.propBody(prop);
         const hit = contact(body, target);
         if (!hit) continue;
-        const movable = ![...this.world.solids.near(target)].some(solid => contact(target, solid));
-        impact = Math.max(impact, resolveContact(body, target, hit, 1 / mass, movable ? 1 / .13 : 0));
-        if (movable && !this.world.surfaceAt(target.x, target.y).water) {
-          Object.assign(prop, { x: target.x, y: target.y, vx: target.vx, vy: target.vy });
-        }
+        impact = Math.max(impact, this.pushProp(body, prop, target, hit, 1 / mass, 1 / .13));
         changed = true;
       }
+      this.boundBody(body);
       if (!changed) break;
     }
     if ((this.walking || !this.spec.flight || this.spec.flight === 'jet' && !this.airborne) &&
@@ -495,10 +590,19 @@ export class PhysicsWorld {
         body.x = before.x;
         body.vx = 0;
       } else {
-        Object.assign(body, { ...before, vx: 0, vy: 0 });
+        Object.assign(body, { x: before.x, y: before.y, vx: 0, vy: 0 });
       }
     }
 
+    const stillBlocked = [...this.world.solids.near(body)].some(solid => contact(body, solid)) ||
+      this.props.some(prop => contact(body, this.propBody(prop)));
+    if (stillBlocked && !this.airborne) {
+      const previous = this.actorBody({ ...actor, ...before });
+      if (this.validGroundBody(previous) && !this.props.some(prop => contact(previous, this.propBody(prop)))) {
+        Object.assign(body, { x: before.x, y: before.y, vx: 0, vy: 0 });
+        actor.angle = before.angle;
+      }
+    }
     Object.assign(actor, { x: body.x, y: body.y, vx: body.vx, vy: body.vy });
     if (impact > 19 && !this.walking) {
       actor.pitch = Math.min(actor.pitch + impact * .0007, .12);
